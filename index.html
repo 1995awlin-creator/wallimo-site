@@ -8,99 +8,335 @@
 <meta property="og:title" content="Wallimo: Use the right card, every time">
 <meta property="og:description" content="Your best card for every purchase. No bank login, no card numbers.">
 <meta property="og:image" content="https://wallimo.com/img/icon-512.png">
-<meta name="theme-color" content="#0f8f77">
+<meta name="theme-color" content="#04201b">
 <link rel="icon" href="img/icon-180.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root { --teal: #0f8f77; --teal2: #22c4a3; --ink: #10302b; --muted: #4d6863; --bg: #f4f7f6; --card: #fff; --cream: #fff6e3; --coral: #f28c7a; }
-  @media (prefers-color-scheme: dark) { :root { --ink: #eef5f3; --muted: #a3b8b3; --bg: #0c1715; --card: #15231f; } }
+  :root { --bg: #04201b; --bg2: #072b24; --ink: #f1faf7; --muted: #9cc0b8; --teal: #22c4a3; --coral: #f28c7a; --gold: #f4c24d; --line: rgba(255,255,255,.09); --glass: rgba(255,255,255,.06); }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Nunito, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Nunito, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; overflow-x: hidden; }
   a { color: inherit; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  .hero { background: linear-gradient(160deg, #0b5f51, var(--teal) 45%, var(--teal2)); color: var(--cream); padding-bottom: 48px; }
-  nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
-  nav img { height: 40px; display: block; }
-  nav a { text-decoration: none; font-weight: 700; margin-left: 20px; opacity: .9; }
-  h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.02; font-weight: 900; margin: 40px 0 16px; letter-spacing: -.02em; }
-  .lead { font-size: clamp(18px, 2.4vw, 22px); max-width: 560px; margin: 0 0 28px; opacity: .95; }
-  .badge { display: inline-flex; align-items: center; gap: 10px; background: #000; color: #fff; padding: 12px 22px; border-radius: 14px; font-weight: 800; text-decoration: none; }
-  .badge small { display: block; font-weight: 600; font-size: 12px; opacity: .8; }
-  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-  .pill { background: rgba(255,255,255,.16); padding: 6px 14px; border-radius: 99px; font-weight: 700; font-size: 15px; }
-  .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 40px 20px 8px; margin: 0 -20px; }
-  .shots img { width: 260px; flex: none; border-radius: 22px; scroll-snap-align: start; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
-  section { padding: 64px 0 16px; }
-  h2 { font-size: clamp(28px, 4vw, 38px); font-weight: 900; margin: 0 0 28px; letter-spacing: -.01em; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-  .card { background: var(--card); border-radius: 20px; padding: 22px; }
-  .card h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
-  .card p { margin: 0; color: var(--muted); }
-  .private { display: flex; gap: 24px; align-items: center; background: var(--card); border-radius: 24px; padding: 28px; }
-  .private img { width: 96px; flex: none; }
-  .private p { color: var(--muted); margin: 8px 0 0; }
-  footer { padding: 56px 0 40px; color: var(--muted); font-size: 15px; }
-  footer a { margin-right: 18px; }
-  @media (max-width: 560px) { .private { flex-direction: column; text-align: center; } nav a.hide { display: none; } }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+  /* moving aurora behind everything */
+  .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .aurora i { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(90px); opacity: .38; animation: drift 26s ease-in-out infinite alternate; }
+  .aurora i:nth-child(1) { background: #0fa588; top: -25vmax; left: -15vmax; }
+  .aurora i:nth-child(2) { background: #f28c7a; top: 20vh; right: -30vmax; opacity: .18; animation-duration: 32s; animation-delay: -8s; }
+  .aurora i:nth-child(3) { background: #f4c24d; bottom: -35vmax; left: 20vw; opacity: .12; animation-duration: 38s; animation-delay: -16s; }
+  @keyframes drift { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(8vw,6vh) scale(1.15); } 100% { transform: translate(-6vw,10vh) scale(.95); } }
+
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(4,32,27,.55); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  nav img { height: 34px; display: block; }
+  nav .links a { text-decoration: none; font-weight: 700; margin-left: 22px; color: var(--muted); transition: color .2s; }
+  nav .links a:hover { color: var(--ink); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; min-height: calc(100vh - 64px); padding: 40px 0 60px; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-weight: 800; font-size: 14px; color: var(--teal); background: rgba(34,196,163,.12); border: 1px solid rgba(34,196,163,.3); padding: 6px 14px; border-radius: 99px; }
+  .eyebrow b { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 0 rgba(34,196,163,.6); animation: ping 2s infinite; }
+  @keyframes ping { to { box-shadow: 0 0 0 10px rgba(34,196,163,0); } }
+  h1 { font-size: clamp(44px, 7.2vw, 88px); line-height: .98; font-weight: 900; margin: 22px 0 20px; letter-spacing: -.035em; }
+  .shine { background: linear-gradient(100deg, var(--teal), #8ff0d9 30%, var(--gold) 55%, var(--coral) 75%, var(--teal)); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 7s linear infinite; }
+  @keyframes shine { to { background-position: -250% 0; } }
+  .lead { font-size: clamp(18px, 2.1vw, 21px); color: var(--muted); max-width: 520px; margin: 0 0 30px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .badge { display: inline-flex; flex-direction: column; background: #fff; color: #000; padding: 11px 24px; border-radius: 14px; font-weight: 900; font-size: 19px; line-height: 1.1; text-decoration: none; transition: transform .2s; }
+  .badge small { font-weight: 700; font-size: 12px; opacity: .65; }
+  .badge:hover { transform: translateY(-2px); }
+  .ghost { color: var(--ink); font-weight: 800; text-decoration: none; padding: 12px 6px; }
+  .ghost:hover { color: var(--teal); }
+  .trust { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; color: var(--muted); font-weight: 700; font-size: 15px; }
+  .trust span::before { content: "✓ "; color: var(--teal); }
+
+  /* live demo phone */
+  .stage { position: relative; display: flex; justify-content: center; perspective: 1200px; }
+  .phone { width: 300px; height: 610px; border-radius: 48px; background: #0b0f0e; padding: 12px; box-shadow: 0 40px 80px rgba(0,0,0,.5), 0 0 0 2px #2a3431 inset; transform-style: preserve-3d; transition: transform .15s ease-out; animation: float 6s ease-in-out infinite; }
+  @keyframes float { 50% { translate: 0 -14px; } }
+  .screen { height: 100%; border-radius: 38px; background: #f2f4f3; color: #10302b; overflow: hidden; padding: 46px 16px 16px; position: relative; }
+  .screen::before { content: ""; position: absolute; top: 10px; left: 50%; translate: -50% 0; width: 96px; height: 26px; background: #0b0f0e; border-radius: 20px; }
+  .s-date { font-size: 10px; font-weight: 800; color: #6c8580; letter-spacing: .06em; }
+  .s-title { font-size: 25px; font-weight: 900; margin: 2px 0 10px; }
+  .search { background: #fff; border-radius: 12px; padding: 9px 12px; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .search svg { flex: none; }
+  .caret { width: 2px; height: 16px; background: #0f8f77; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .cc { margin-top: 14px; height: 150px; border-radius: 16px; padding: 14px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; transition: background .6s, transform .6s cubic-bezier(.2,.8,.2,1), opacity .4s; box-shadow: 0 12px 24px rgba(0,0,0,.2); }
+  .cc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.35) 45%, transparent 60%); translate: -100% 0; }
+  .cc.swap::after { animation: sweep .9s ease; }
+  @keyframes sweep { to { translate: 100% 0; } }
+  .cc.out { transform: rotateX(70deg) translateY(-10px); opacity: 0; }
+  .chip { width: 30px; height: 22px; border-radius: 5px; background: linear-gradient(135deg, #f7e3a0, #c9a54a); }
+  .tag { position: absolute; top: 12px; right: 12px; font-size: 10px; font-weight: 800; background: rgba(255,255,255,.25); padding: 3px 8px; border-radius: 99px; }
+  .cc .rate { font-size: 30px; font-weight: 900; line-height: 1; }
+  .cc .rate small { font-size: 11px; font-weight: 700; opacity: .85; margin-left: 4px; }
+  .cc .nm { font-weight: 900; font-size: 15px; }
+  .rank { margin-top: 12px; background: #fff; border-radius: 14px; padding: 4px 12px; }
+  .rank div { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; padding: 7px 0; border-bottom: 1px solid #eef1f0; transition: opacity .4s, transform .4s; }
+  .rank div:last-child { border: 0; }
+  .rank b { color: #0f8f77; }
+  .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .cats div { background: #fff; border-radius: 12px; padding: 8px; font-size: 10px; font-weight: 700; color: #6c8580; }
+  .cats b { display: block; font-size: 18px; font-weight: 900; color: #10302b; }
+  .hero .reveal { animation: up .9s cubic-bezier(.2,.8,.2,1) var(--d, 0s) both; }
+  @keyframes up { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  .rank.fade div { opacity: 0; transform: translateX(10px); }
+  .floater { position: absolute; background: rgba(255,255,255,.95); color: #10302b; border-radius: 16px; padding: 10px 14px; font-weight: 800; font-size: 13px; box-shadow: 0 16px 40px rgba(0,0,0,.35); animation: bob 5s ease-in-out infinite; white-space: nowrap; }
+  .floater em { display: block; font-style: normal; font-size: 20px; font-weight: 900; color: #0f8f77; }
+  .floater.f1 { top: 70px; left: -10px; }
+  .floater.f2 { bottom: 120px; right: -36px; animation-delay: -1.6s; }
+  .floater.f2 em { color: #d4573f; }
+  .floater.f3 { bottom: 0; left: -10px; animation-delay: -3.2s; }
+  @keyframes bob { 50% { transform: translateY(-12px) rotate(-1.5deg); } }
+
+  /* store marquee */
+  .marquee { border-block: 1px solid var(--line); padding: 18px 0; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .track { display: flex; gap: 44px; width: max-content; animation: scroll 40s linear infinite; font-weight: 900; font-size: 22px; color: rgba(241,250,247,.35); }
+  .track span:nth-child(4n+1) { color: rgba(34,196,163,.75); }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  section { padding: 110px 0 20px; }
+  .kicker { color: var(--teal); font-weight: 900; letter-spacing: .12em; font-size: 13px; text-transform: uppercase; }
+  h2 { font-size: clamp(32px, 5vw, 56px); line-height: 1.02; font-weight: 900; margin: 12px 0 18px; letter-spacing: -.03em; }
+  .sub { color: var(--muted); font-size: 19px; max-width: 600px; margin: 0 0 44px; }
+
+  /* bento features */
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .tile { grid-column: span 2; position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 26px; padding: 26px; overflow: hidden; transition: transform .3s, border-color .3s; }
+  .tile.wide { grid-column: span 3; }
+  .tile:hover { transform: translateY(-4px); border-color: rgba(34,196,163,.45); }
+  .tile::before { content: ""; position: absolute; inset: 0; background: radial-gradient(400px circle at var(--x, 50%) var(--y, 0%), rgba(34,196,163,.18), transparent 45%); opacity: 0; transition: opacity .3s; }
+  .tile:hover::before { opacity: 1; }
+  .ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; margin-bottom: 18px; background: rgba(34,196,163,.14); }
+  .tile h3 { margin: 0 0 6px; font-size: 21px; font-weight: 900; }
+  .tile p { margin: 0; color: var(--muted); }
+  .bar { height: 8px; border-radius: 9px; background: rgba(255,255,255,.08); margin-top: 18px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: 9px; background: linear-gradient(90deg, var(--teal), var(--gold)); transition: width 1.6s cubic-bezier(.2,.8,.2,1) .3s; }
+  .in .bar i { width: var(--w); }
+
+  /* screenshot rail */
+  .rail { overflow: hidden; padding: 20px 0; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .rail .track { gap: 22px; animation-duration: 55s; }
+  .rail:hover .track { animation-play-state: paused; }
+  .rail img { width: 250px; border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,.4); transition: transform .3s; }
+  .rail img:hover { transform: scale(1.04) rotate(-1deg); }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: center; }
+  .stat { padding: 30px 10px; border-radius: 26px; background: var(--glass); border: 1px solid var(--line); }
+  .stat b { display: block; font-size: clamp(40px, 6vw, 64px); font-weight: 900; letter-spacing: -.03em; line-height: 1; background: linear-gradient(180deg, #fff, var(--teal)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat span { color: var(--muted); font-weight: 700; }
+
+  /* privacy */
+  .private { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; background: linear-gradient(135deg, rgba(34,196,163,.16), rgba(242,140,122,.1)); border: 1px solid var(--line); border-radius: 32px; padding: 48px; }
+  .private img { width: 150px; animation: wobble 4s ease-in-out infinite; transform-origin: 50% 90%; }
+  @keyframes wobble { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-5deg) translateY(-6px); } 50% { transform: rotate(0) translateY(0); } 75% { transform: rotate(4deg) translateY(-4px); } }
+  .checks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .checks span { background: rgba(255,255,255,.08); padding: 8px 14px; border-radius: 99px; font-weight: 800; font-size: 15px; }
+
+  .final { text-align: center; padding: 120px 0 60px; }
+  .final .cta { justify-content: center; }
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--muted); font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; }
+  footer a { margin-right: 18px; text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; text-align: center; padding-top: 30px; }
+    .lead { margin-inline: auto; } .cta, .trust { justify-content: center; }
+    .bento { grid-template-columns: 1fr; } .tile, .tile.wide { grid-column: auto; }
+    .private { grid-template-columns: 1fr; text-align: center; padding: 34px 22px; } .private img { margin: 0 auto; } .checks { justify-content: center; }
+    .floater.f1 { left: -4px; } .floater.f2 { right: -4px; }
+  }
+  @media (max-width: 560px) {
+    nav .links a.hide { display: none; }
+    .stats { grid-template-columns: 1fr; }
+    .phone { width: 270px; height: 550px; }
+    .floater { font-size: 11px; padding: 8px 10px; } .floater em { font-size: 16px; }
+    section { padding-top: 80px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
 </style>
 </head>
 <body>
-<header class="hero">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav>
   <div class="wrap">
-    <nav>
-      <a href="./" style="margin:0"><img src="img/wallimo-logo-dark.svg" alt="Wallimo"></a>
-      <div><a class="hide" href="#features">Features</a><a href="mailto:support@wallimo.com">Support</a></div>
-    </nav>
-    <h1>Always use<br>the right card</h1>
-    <p class="lead">Search any store and Wallimo shows which of your cards earns the most. Track every credit before it resets, and know if each annual fee is worth it.</p>
-    <!-- shortcut: swap this for Apple's "Download on the App Store" badge + app link once 1.0 is approved -->
-    <span class="badge"><span><small>Coming soon to the</small>App Store</span></span>
-    <div class="pills"><span class="pill">✓ No bank login</span><span class="pill">✓ No card numbers</span><span class="pill">✓ Face ID lock</span></div>
-    <div class="shots" aria-label="App screenshots">
-      <img src="img/1.jpg" alt="Your best card for every purchase">
-      <img src="img/2.jpg" alt="Every card ranked for any store" loading="lazy">
-      <img src="img/3.jpg" alt="Reminders before each credit resets" loading="lazy">
-      <img src="img/4.jpg" alt="Annual fee review: keep or downgrade" loading="lazy">
-      <img src="img/5.jpg" alt="Best next card, ranked by what it adds" loading="lazy">
-      <img src="img/6.jpg" alt="Private by design: your cards stay on your iPhone" loading="lazy">
+    <a href="./"><img src="img/wallimo-logo-dark.svg" alt="Wallimo"></a>
+    <div class="links"><a class="hide" href="#features">Features</a><a class="hide" href="#privacy">Privacy</a><a href="mailto:support@wallimo.com">Support</a></div>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div>
+    <span class="eyebrow reveal"><b></b>Coming soon to iPhone</span>
+    <h1 class="reveal" style="--d:.08s">Always use<br>the <span class="shine">right card.</span></h1>
+    <p class="lead reveal" style="--d:.16s">Type any store and Wallimo shows which of your cards earns the most. Then it tracks every credit and fee, so nothing goes to waste.</p>
+    <div class="cta reveal" style="--d:.24s">
+      <!-- shortcut: swap for Apple's "Download on the App Store" badge + app link once 1.0 is approved -->
+      <span class="badge"><small>Coming soon to the</small>App Store</span>
+      <a class="ghost" href="#features">See how it works ↓</a>
     </div>
+    <div class="trust reveal" style="--d:.32s"><span>No bank login</span><span>No card numbers</span><span>Face ID lock</span></div>
+  </div>
+
+  <div class="stage reveal" style="--d:.2s" aria-label="Wallimo picking the best card for each store">
+    <div class="phone" id="phone">
+      <div class="screen">
+        <div class="s-date">WHERE TO?</div>
+        <div class="s-title">Best card</div>
+        <div class="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6c8580" stroke-width="3"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <span id="typed"></span><i class="caret"></i>
+        </div>
+        <div class="cc" id="cc">
+          <span class="tag">Use this card</span>
+          <div class="chip"></div>
+          <div><div class="rate"><span id="rate">4x</span><small id="pct">≈8.0%</small></div><div class="nm" id="nm">Amex Gold</div></div>
+        </div>
+        <div class="rank" id="rank"></div>
+        <div class="s-date" style="margin-top:14px">BEST CARD BY CATEGORY</div>
+        <div class="cats" style="margin-top:6px"><div><b>4x</b>Dining</div><div><b>4x</b>Groceries</div><div><b>3x</b>Flights</div></div>
+      </div>
+    </div>
+    <div class="floater f1">Credits left to use<em>$177</em></div>
+    <div class="floater f2">If you cancel Sapphire<em>−$116 a year</em></div>
+    <div class="floater f3">🔔 Activate your 5% quarter</div>
   </div>
 </header>
 
+<div class="marquee" aria-hidden="true"><div class="track" id="stores"></div></div>
+
 <main class="wrap">
   <section id="features">
-    <h2>Everything your wallet should tell you</h2>
-    <div class="grid">
-      <div class="card"><h3>Best card for every store</h3><p>About 300 stores and websites, plus categories like dining, groceries, gas and travel. Ranked after caps, activation and your own point values.</p></div>
-      <div class="card"><h3>Near you</h3><p>The stores and restaurants around you, each with your best card. Your location never leaves your phone.</p></div>
-      <div class="card"><h3>Use every credit</h3><p>Monthly, quarterly and yearly credits in one list, with a reminder before each one resets.</p></div>
-      <div class="card"><h3>5% quarters and caps</h3><p>Reminders to activate rotating categories, and a heads-up before you hit a spending cap.</p></div>
-      <div class="card"><h3>Is the fee worth it?</h3><p>Credits and rewards weighed against each annual fee, using your spending. Reminded 30 days before a fee posts.</p></div>
-      <div class="card"><h3>Your best next card</h3><p>Cards ranked by how much they would add to your wallet each year, based on how you spend.</p></div>
+    <div class="kicker reveal">What it does</div>
+    <h2 class="reveal">Everything your wallet<br>should tell you.</h2>
+    <p class="sub reveal">Add the cards you already have. Wallimo does the math with your own point values.</p>
+    <div class="bento">
+      <div class="tile wide reveal"><div class="ico">🔎</div><h3>Best card for every store</h3><p>About 300 stores and websites, plus dining, groceries, gas and travel. Ranked after caps, activation and your point values.</p></div>
+      <div class="tile wide reveal" style="--d:.1s"><div class="ico">📍</div><h3>Near you</h3><p>Stores and restaurants around you, each with your best card. Your location never leaves your phone.</p></div>
+      <div class="tile reveal"><div class="ico">🎟️</div><h3>Use every credit</h3><p>Monthly, quarterly and yearly credits in one list, with a reminder before each resets.</p><div class="bar"><i style="--w:72%"></i></div></div>
+      <div class="tile reveal" style="--d:.1s"><div class="ico">⚡</div><h3>5% quarters and caps</h3><p>Reminders to activate rotating categories, and a heads-up before you hit a cap.</p><div class="bar"><i style="--w:88%"></i></div></div>
+      <div class="tile reveal" style="--d:.2s"><div class="ico">⚖️</div><h3>Is the fee worth it?</h3><p>Credits and rewards weighed against each annual fee, using your spending.</p><div class="bar"><i style="--w:55%"></i></div></div>
     </div>
   </section>
 
   <section>
-    <div class="private">
-      <img src="img/wallimo-mascot.svg" alt="">
-      <div>
-        <h2 style="margin:0">Private by design</h2>
-        <p>Wallimo never asks for your bank login or full card numbers. Your cards are saved on your iPhone, an account is optional, and there are no ads or tracking.</p>
-      </div>
-    </div>
+    <div class="kicker reveal">Inside the app</div>
+    <h2 class="reveal">Clean, fast, made for iPhone.</h2>
   </section>
 </main>
 
-<footer class="wrap">
-  <p>
-    <a href="https://1995awlin-creator.github.io/wallimo-legal/privacy.html">Privacy</a>
-    <a href="https://1995awlin-creator.github.io/wallimo-legal/terms.html">Terms</a>
-    <a href="mailto:support@wallimo.com">support@wallimo.com</a>
-  </p>
-  <p>© 2026 Wallimo</p>
+<div class="rail reveal" aria-label="App screenshots">
+  <div class="track">
+    <img src="img/1.jpg" alt="Your best card for every purchase"><img src="img/2.jpg" alt="Every card ranked for any store"><img src="img/3.jpg" alt="Reminders before each credit resets"><img src="img/4.jpg" alt="Annual fee review"><img src="img/5.jpg" alt="Best next card"><img src="img/6.jpg" alt="Private by design">
+    <img src="img/1.jpg" alt="" aria-hidden="true"><img src="img/2.jpg" alt="" aria-hidden="true"><img src="img/3.jpg" alt="" aria-hidden="true"><img src="img/4.jpg" alt="" aria-hidden="true"><img src="img/5.jpg" alt="" aria-hidden="true"><img src="img/6.jpg" alt="" aria-hidden="true">
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <div class="stats">
+      <div class="stat reveal"><b data-n="150">0</b><span>cards, checked by hand</span></div>
+      <div class="stat reveal" style="--d:.1s"><b data-n="300">0</b><span>stores and websites</span></div>
+      <div class="stat reveal" style="--d:.2s"><b>0</b><span>bank logins needed</span></div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="private reveal">
+      <img src="img/wallimo-mascot.svg" alt="">
+      <div>
+        <div class="kicker">Private by design</div>
+        <h2 style="margin-bottom:10px">Your cards stay on your iPhone.</h2>
+        <p class="sub" style="margin:0">Wallimo never asks for your bank login or full card numbers. An account is optional, and there are no ads or tracking.</p>
+        <div class="checks"><span>✓ No bank login</span><span>✓ No card numbers</span><span>✓ Face ID lock</span><span>✓ No ads</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="final">
+    <h2 class="reveal">Stop leaving points<br>on the table.</h2>
+    <p class="sub reveal" style="margin:0 auto 30px">Free for up to 5 cards. Pro is free for 7 days.</p>
+    <div class="cta reveal"><span class="badge"><small>Coming soon to the</small>App Store</span></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a href="https://1995awlin-creator.github.io/wallimo-legal/privacy.html">Privacy</a><a href="https://1995awlin-creator.github.io/wallimo-legal/terms.html">Terms</a><a href="mailto:support@wallimo.com">support@wallimo.com</a></div>
+    <div>© 2026 Wallimo</div>
+  </div>
 </footer>
+
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll reveal, plus count-up on the stats.
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    const n = e.target.querySelector('[data-n]');
+    if (n) { const end = +n.dataset.n, t0 = performance.now();
+      const step = t => { const p = Math.min(1, (t - t0) / 1400); n.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + (p === 1 ? '+' : ''); if (p < 1) requestAnimationFrame(step); };
+      still ? (n.textContent = end + '+') : requestAnimationFrame(step); }
+  }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Store marquee (list doubled so the loop is seamless).
+  const stores = ['Starbucks','Costco','Amazon','Whole Foods','Target','Uber','Delta','Chipotle','Shell','Trader Joe’s','DoorDash','Walmart','Netflix','Marriott','CVS','Lyft'];
+  document.getElementById('stores').innerHTML = [...stores, ...stores].map(s => `<span>${s}</span>`).join('');
+
+  // Live demo: type a store, show the best card from a sample wallet (2.0¢ per point).
+  const demo = [
+    { s: 'Starbucks', rate: '4x', pct: '≈8.0%', nm: 'Amex Gold', bg: 'linear-gradient(135deg,#d9b75e,#8a6a2a)', rank: [['Amex Gold','8.0%'],['Freedom Unlimited','6.0%'],['Sapphire Preferred','6.0%']] },
+    { s: 'Uber', rate: '2x', pct: '≈4.0%', nm: 'Sapphire Preferred', bg: 'linear-gradient(135deg,#1d3a6e,#0a1a3a)', rank: [['Sapphire Preferred','4.0%'],['Freedom Unlimited','3.0%'],['Citi Double Cash','2.0%']] },
+    { s: 'Whole Foods', rate: '4x', pct: '≈8.0%', nm: 'Amex Gold', bg: 'linear-gradient(135deg,#d9b75e,#8a6a2a)', rank: [['Amex Gold','8.0%'],['Freedom Unlimited','3.0%'],['Citi Double Cash','2.0%']] },
+    { s: 'Costco', rate: '1.5x', pct: '≈3.0%', nm: 'Freedom Unlimited', bg: 'linear-gradient(135deg,#2f6fb5,#16386b)', rank: [['Freedom Unlimited','3.0%'],['Sapphire Preferred','2.0%'],['Visa only at Costco','']] },
+    { s: 'Delta', rate: '3x', pct: '≈6.0%', nm: 'Amex Gold', bg: 'linear-gradient(135deg,#d9b75e,#8a6a2a)', rank: [['Amex Gold','6.0%'],['Sapphire Preferred','4.0%'],['Freedom Unlimited','3.0%']] },
+  ];
+  const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms));
+  const show = d => {
+    $('rate').textContent = d.rate; $('pct').textContent = d.pct; $('nm').textContent = d.nm; $('cc').style.background = d.bg;
+    $('rank').innerHTML = d.rank.map(([n, v]) => `<div><span>${n}</span><b>${v}</b></div>`).join('');
+  };
+  show(demo[0]); $('typed').textContent = demo[0].s;
+  if (!still) (async () => {
+    for (let i = 1; ; i = (i + 1) % demo.length) {
+      await sleep(2600);
+      const t = $('typed'), d = demo[i];
+      while (t.textContent) { t.textContent = t.textContent.slice(0, -1); await sleep(45); }
+      $('cc').classList.add('out'); $('rank').classList.add('fade');
+      for (const ch of d.s) { t.textContent += ch; await sleep(90); }
+      show(d); await sleep(150);
+      $('cc').classList.remove('out'); $('cc').classList.remove('swap'); void $('cc').offsetWidth; $('cc').classList.add('swap'); $('rank').classList.remove('fade');
+    }
+  })();
+
+  // Phone tilts toward the mouse; feature tiles get a glow that follows it.
+  if (!still && matchMedia('(pointer: fine)').matches) {
+    const ph = $('phone');
+    addEventListener('mousemove', e => {
+      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      ph.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 12}deg)`;
+    });
+    document.querySelectorAll('.tile').forEach(t => t.addEventListener('mousemove', e => {
+      const r = t.getBoundingClientRect(); t.style.setProperty('--x', e.clientX - r.left + 'px'); t.style.setProperty('--y', e.clientY - r.top + 'px');
+    }));
+  }
+</script>
 </body>
 </html>
