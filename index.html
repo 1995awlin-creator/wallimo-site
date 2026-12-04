@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallimo: Use the right card, every time</title>
+<meta name="description" content="Wallimo shows which of your credit cards earns the most at any store, tracks every credit before it resets, and tells you if each annual fee is worth it. No bank login, no card numbers.">
+<meta property="og:title" content="Wallimo: Use the right card, every time">
+<meta property="og:description" content="Your best card for every purchase. No bank login, no card numbers.">
+<meta property="og:image" content="https://wallimo.com/img/icon-512.png">
+<meta name="theme-color" content="#0f8f77">
+<link rel="icon" href="img/icon-180.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --teal: #0f8f77; --teal2: #22c4a3; --ink: #10302b; --muted: #4d6863; --bg: #f4f7f6; --card: #fff; --cream: #fff6e3; --coral: #f28c7a; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #eef5f3; --muted: #a3b8b3; --bg: #0c1715; --card: #15231f; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Nunito, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .hero { background: linear-gradient(160deg, #0b5f51, var(--teal) 45%, var(--teal2)); color: var(--cream); padding-bottom: 48px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  nav img { height: 40px; display: block; }
+  nav a { text-decoration: none; font-weight: 700; margin-left: 20px; opacity: .9; }
+  h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.02; font-weight: 900; margin: 40px 0 16px; letter-spacing: -.02em; }
+  .lead { font-size: clamp(18px, 2.4vw, 22px); max-width: 560px; margin: 0 0 28px; opacity: .95; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; background: #000; color: #fff; padding: 12px 22px; border-radius: 14px; font-weight: 800; text-decoration: none; }
+  .badge small { display: block; font-weight: 600; font-size: 12px; opacity: .8; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .pill { background: rgba(255,255,255,.16); padding: 6px 14px; border-radius: 99px; font-weight: 700; font-size: 15px; }
+  .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 40px 20px 8px; margin: 0 -20px; }
+  .shots img { width: 260px; flex: none; border-radius: 22px; scroll-snap-align: start; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  section { padding: 64px 0 16px; }
+  h2 { font-size: clamp(28px, 4vw, 38px); font-weight: 900; margin: 0 0 28px; letter-spacing: -.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border-radius: 20px; padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
+  .card p { margin: 0; color: var(--muted); }
+  .private { display: flex; gap: 24px; align-items: center; background: var(--card); border-radius: 24px; padding: 28px; }
+  .private img { width: 96px; flex: none; }
+  .private p { color: var(--muted); margin: 8px 0 0; }
+  footer { padding: 56px 0 40px; color: var(--muted); font-size: 15px; }
+  footer a { margin-right: 18px; }
+  @media (max-width: 560px) { .private { flex-direction: column; text-align: center; } nav a.hide { display: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <a href="./" style="margin:0"><img src="img/wallimo-logo-dark.svg" alt="Wallimo"></a>
+      <div><a class="hide" href="#features">Features</a><a href="mailto:support@wallimo.com">Support</a></div>
+    </nav>
+    <h1>Always use<br>the right card</h1>
+    <p class="lead">Search any store and Wallimo shows which of your cards earns the most. Track every credit before it resets, and know if each annual fee is worth it.</p>
+    <!-- shortcut: swap this for Apple's "Download on the App Store" badge + app link once 1.0 is approved -->
+    <span class="badge"><span><small>Coming soon to the</small>App Store</span></span>
+    <div class="pills"><span class="pill">✓ No bank login</span><span class="pill">✓ No card numbers</span><span class="pill">✓ Face ID lock</span></div>
+    <div class="shots" aria-label="App screenshots">
+      <img src="img/1.jpg" alt="Your best card for every purchase">
+      <img src="img/2.jpg" alt="Every card ranked for any store" loading="lazy">
+      <img src="img/3.jpg" alt="Reminders before each credit resets" loading="lazy">
+      <img src="img/4.jpg" alt="Annual fee review: keep or downgrade" loading="lazy">
+      <img src="img/5.jpg" alt="Best next card, ranked by what it adds" loading="lazy">
+      <img src="img/6.jpg" alt="Private by design: your cards stay on your iPhone" loading="lazy">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="features">
+    <h2>Everything your wallet should tell you</h2>
+    <div class="grid">
+      <div class="card"><h3>Best card for every store</h3><p>About 300 stores and websites, plus categories like dining, groceries, gas and travel. Ranked after caps, activation and your own point values.</p></div>
+      <div class="card"><h3>Near you</h3><p>The stores and restaurants around you, each with your best card. Your location never leaves your phone.</p></div>
+      <div class="card"><h3>Use every credit</h3><p>Monthly, quarterly and yearly credits in one list, with a reminder before each one resets.</p></div>
+      <div class="card"><h3>5% quarters and caps</h3><p>Reminders to activate rotating categories, and a heads-up before you hit a spending cap.</p></div>
+      <div class="card"><h3>Is the fee worth it?</h3><p>Credits and rewards weighed against each annual fee, using your spending. Reminded 30 days before a fee posts.</p></div>
+      <div class="card"><h3>Your best next card</h3><p>Cards ranked by how much they would add to your wallet each year, based on how you spend.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="private">
+      <img src="img/wallimo-mascot.svg" alt="">
+      <div>
+        <h2 style="margin:0">Private by design</h2>
+        <p>Wallimo never asks for your bank login or full card numbers. Your cards are saved on your iPhone, an account is optional, and there are no ads or tracking.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>
+    <a href="https://1995awlin-creator.github.io/wallimo-legal/privacy.html">Privacy</a>
+    <a href="https://1995awlin-creator.github.io/wallimo-legal/terms.html">Terms</a>
+    <a href="mailto:support@wallimo.com">support@wallimo.com</a>
+  </p>
+  <p>© 2026 Wallimo</p>
+</footer>
+</body>
+</html>
