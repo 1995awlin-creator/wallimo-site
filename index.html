@@ -8,6 +8,7 @@
 <meta property="og:title" content="Wallimo: Use the right card, every time">
 <meta property="og:description" content="Your best card for every purchase. No bank login, no card numbers.">
 <meta property="og:image" content="https://wallimo.com/img/icon-512.png">
+<meta name="apple-itunes-app" content="app-id=6840232272">
 <meta name="theme-color" content="#04201b">
 <link rel="icon" href="img/icon-180.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
@@ -49,6 +50,9 @@
   .badge { display: inline-flex; flex-direction: column; background: #fff; color: #000; padding: 11px 24px; border-radius: 14px; font-weight: 900; font-size: 19px; line-height: 1.1; text-decoration: none; transition: transform .2s; }
   .badge small { font-weight: 700; font-size: 12px; opacity: .65; }
   .badge:hover { transform: translateY(-2px); }
+  .store { display: inline-block; transition: transform .2s; }
+  .store img { display: block; height: 54px; width: auto; }
+  .store:hover { transform: translateY(-2px); }
   .ghost { color: var(--ink); font-weight: 800; text-decoration: none; padding: 12px 6px; }
   .ghost:hover { color: var(--teal); }
   .trust { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; color: var(--muted); font-weight: 700; font-size: 15px; }
@@ -182,12 +186,11 @@
 
 <header class="wrap hero">
   <div>
-    <span class="eyebrow reveal"><b></b>Coming soon to iPhone</span>
+    <span class="eyebrow reveal"><b></b>Now on the App Store</span>
     <h1 class="reveal" style="--d:.08s">Always use<br>the <span class="shine">right card.</span></h1>
     <p class="lead reveal" style="--d:.16s">Type any store and Wallimo shows which of your cards earns the most. Then it tracks every credit and fee, so nothing goes to waste.</p>
     <div class="cta reveal" style="--d:.24s">
-      <!-- shortcut: swap for Apple's "Download on the App Store" badge + app link once 1.0 is approved -->
-      <span class="badge"><small>Coming soon to the</small>App Store</span>
+      <a class="store" href="https://apps.apple.com/us/app/wallimo-credit-card-rewards/id6840232272"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="162" height="54"></a>
       <a class="ghost" href="#features">See how it works ↓</a>
     </div>
     <div class="trust reveal" style="--d:.32s"><span>No bank login</span><span>No card numbers</span><span>Face ID lock</span></div>
@@ -271,7 +274,7 @@
   <div class="final">
     <h2 class="reveal">Stop leaving points<br>on the table.</h2>
     <p class="sub reveal" style="margin:0 auto 30px">Free for up to 5 cards. Pro is free for 7 days.</p>
-    <div class="cta reveal"><span class="badge"><small>Coming soon to the</small>App Store</span></div>
+    <div class="cta reveal"><a class="store" href="https://apps.apple.com/us/app/wallimo-credit-card-rewards/id6840232272"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="162" height="54"></a></div>
   </div>
 </main>
 
